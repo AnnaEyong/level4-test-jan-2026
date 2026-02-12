@@ -2,6 +2,7 @@ require('dotenv').config();
 
 const express = require('express');
 const mongoose = require('mongoose');
+const cors = require('cors');
 
 const contactController = require('./src/controllers/contact.controller');
 const { createContactValidation, updateContactValidation } = require('./utils/validations/contact.validation');
@@ -12,6 +13,7 @@ mongoose.connect(process.env.MONGODB_URI || 'mongodb://localhost:27017/seven')
     .then(() => {
         const PORT = process.env.PORT || 5000;
         const app = express();
+        app.use(cors());
         app.use(express.json());
 
         app.post('/contacts', createContactValidation, contactController.createContact);
